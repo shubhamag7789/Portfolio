@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shubham Agarwal — Full-Stack Developer, AI Builder, Systems Programmer. B.Tech CSE 2027." />
+  <title>Shubham Agarwal | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;700&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Global background canvases (fixed, behind everything) -->
+  <canvas id="particleCanvas"></canvas>
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ===== TICKER BAR ===== -->
+  <div class="ticker-bar">
+    <div class="ticker-track">
+      <span class="ticker-item">⚡ OPEN TO INTERNSHIPS</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">🚀 FULL-STACK DEVELOPER</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">🤖 AI BUILDER</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">6 PROJECTS SHIPPED</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">🎓 B.TECH CSE 2027</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">⚙️ SYSTEMS PROGRAMMER</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">🧠 BACKEND ENGINEER</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">📡 OPEN SOURCE CONTRIBUTOR</span>
+      <span class="ticker-sep">//</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">⚡ OPEN TO INTERNSHIPS</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">🚀 FULL-STACK DEVELOPER</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">🤖 AI BUILDER</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">6 PROJECTS SHIPPED</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">🎓 B.TECH CSE 2027</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">⚙️ SYSTEMS PROGRAMMER</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">🧠 BACKEND ENGINEER</span>
+      <span class="ticker-sep">//</span>
+      <span class="ticker-item">📡 OPEN SOURCE CONTRIBUTOR</span>
+      <span class="ticker-sep">//</span>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">&lt; SA /&gt;</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#mindset" class="nav-link">Mindset</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="scanlines"></div>
+    <div class="hero-content">
+      <div class="hero-tag">&gt; shubham.exe<span class="cursor-blink">_</span></div>
+      <h1 class="glitch-text" data-text="SHUBHAM AGARWAL">SHUBHAM AGARWAL</h1>
+      <div class="typewriter-wrapper">
+        <span class="typewriter" id="typewriter"></span>
+        <span class="tw-cursor">▋</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">
+          <span class="btn-text">View Projects</span>
+          <span class="btn-glow"></span>
+        </a>
+        <a href="#" class="btn btn-secondary" id="resumeBtn">
+          <span class="btn-text">Download Resume</span>
+          <span class="btn-glow"></span>
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="mailto:shubhamagarwal47910@gmail.com" class="social-link" title="Email" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <a href="tel:+919602365852" class="social-link" title="Phone" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.35 2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/shubham-agarwal-128991320" class="social-link" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/shubhamag7789" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="section-label">&gt; whoami</div>
+      <h2 class="section-title reveal">About Me</h2>
+      <div class="about-grid">
+        <div class="about-bio reveal">
+          <p class="bio-text">
+            Computer Science undergraduate with hands-on experience in full-stack development,
+            systems programming, and AI-integrated applications. Passionate about building
+            reliable and performant software, with strong interests in backend engineering,
+            applied AI, and network systems.
+          </p>
+          <div class="bio-quote">
+            <span class="quote-prefix">// </span>Building the future, one commit at a time.
+          </div>
+          <div class="sys-panel">
+            <div class="sys-row"><span class="sys-key">OS</span><span class="sys-val">Linux / Windows</span></div>
+            <div class="sys-row"><span class="sys-key">STATUS</span><span class="sys-val sys-green">● AVAILABLE FOR HIRE</span></div>
+            <div class="sys-row"><span class="sys-key">UPTIME</span><span class="sys-val" id="uptime">calculating...</span></div>
+            <div class="sys-row"><span class="sys-key">LOCATION</span><span class="sys-val">Gurugram, India</span></div>
+          </div>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <span class="stat-icon">🎓</span>
+            <div class="stat-info">
+              <div class="stat-label">University</div>
+              <div class="stat-value">BML Munjal University, Gurugram</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">📅</span>
+            <div class="stat-info">
+              <div class="stat-label">Degree</div>
+              <div class="stat-value">B.Tech CSE — Aug 2023 – Present</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">📊</span>
+            <div class="stat-info">
+              <div class="stat-label">CGPA</div>
+              <div class="stat-value cgpa-counter">7.29 / 10.0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🎯</span>
+            <div class="stat-info">
+              <div class="stat-label">Graduating</div>
+              <div class="stat-value">2027</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== MINDSET / PHILOSOPHY SECTION ===== -->
+  <section class="section mindset-section" id="mindset">
+    <div class="container">
+      <div class="section-label">&gt; mindset.json</div>
+      <h2 class="section-title reveal">Inside the Builder's Mind</h2>
+      <p class="mindset-sub reveal">Not a résumé — a system of beliefs forged through real code, failed deployments, and shipped products.</p>
+
+      <div class="mindset-grid">
+        <div class="mindset-card reveal">
+          <div class="mc-icon-wrap"><span class="mc-icon">🔍</span></div>
+          <h3 class="mc-title">Curiosity-Driven</h3>
+          <p class="mc-desc">Every problem is a system waiting to be understood. I chase the <em>why</em> before writing a line of code.</p>
+        </div>
+        <div class="mindset-card reveal">
+          <div class="mc-icon-wrap"><span class="mc-icon">⚙️</span></div>
+          <h3 class="mc-title">Systems Thinking</h3>
+          <p class="mc-desc">Code without purpose is noise. I build architectures that are reliable, scalable, and maintainable under pressure.</p>
+        </div>
+        <div class="mindset-card reveal">
+          <div class="mc-icon-wrap"><span class="mc-icon">🤖</span></div>
+          <h3 class="mc-title">AI-Native Builder</h3>
+          <p class="mc-desc">Intelligence should amplify output, not replace judgment. I integrate AI where it creates real, measurable leverage.</p>
+        </div>
+        <div class="mindset-card reveal">
+          <div class="mc-icon-wrap"><span class="mc-icon">🚀</span></div>
+          <h3 class="mc-title">Ship &amp; Iterate</h3>
+          <p class="mc-desc">Perfect is the enemy of done. I ship fast, measure outcomes, and improve through real-world feedback loops.</p>
+        </div>
+      </div>
+
+      <div class="pipeline reveal">
+        <div class="pipeline-label">// THOUGHT PIPELINE — HOW I BUILD</div>
+        <div class="pipeline-steps">
+          <div class="pipeline-step">
+            <span class="ps-num">01</span>
+            <span class="ps-title">Observe</span>
+            <span class="ps-desc">Understand the problem first</span>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step">
+            <span class="ps-num">02</span>
+            <span class="ps-title">Architect</span>
+            <span class="ps-desc">Design systems that scale</span>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step">
+            <span class="ps-num">03</span>
+            <span class="ps-title">Build</span>
+            <span class="ps-desc">Write clean, purposeful code</span>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step">
+            <span class="ps-num">04</span>
+            <span class="ps-title">Ship</span>
+            <span class="ps-desc">Deploy and measure impact</span>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step">
+            <span class="ps-num">05</span>
+            <span class="ps-title">Iterate</span>
+            <span class="ps-desc">Learn, refine, repeat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <div class="section-label">&gt; skills --list --verbose</div>
+      <h2 class="section-title reveal">Tech Arsenal</h2>
+
+      <div class="skills-matrix">
+
+        <!-- Languages -->
+        <div class="skill-module reveal">
+          <div class="skill-module-header">
+            <span class="skm-icon">⌨️</span>
+            <span class="skm-title">Languages</span>
+            <span class="skm-tag">core</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item" data-pct="92">
+              <span class="sb-name">C++</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">92%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="90">
+              <span class="sb-name">JavaScript</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">90%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="80">
+              <span class="sb-name">Python</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">80%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="75">
+              <span class="sb-name">SQL</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">75%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frontend -->
+        <div class="skill-module reveal">
+          <div class="skill-module-header">
+            <span class="skm-icon">🖥️</span>
+            <span class="skm-title">Frontend</span>
+            <span class="skm-tag">ui/ux</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item" data-pct="88">
+              <span class="sb-name">React.js</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">88%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="85">
+              <span class="sb-name">Vite</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">85%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="82">
+              <span class="sb-name">Tailwind CSS</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">82%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-module reveal">
+          <div class="skill-module-header">
+            <span class="skm-icon">⚙️</span>
+            <span class="skm-title">Backend</span>
+            <span class="skm-tag">core</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item" data-pct="90">
+              <span class="sb-name">Node.js</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">90%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="88">
+              <span class="sb-name">Express.js</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">88%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="85">
+              <span class="sb-name">REST APIs</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">85%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Databases -->
+        <div class="skill-module reveal">
+          <div class="skill-module-header">
+            <span class="skm-icon">🗄️</span>
+            <span class="skm-title">Databases</span>
+            <span class="skm-tag">storage</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item" data-pct="85">
+              <span class="sb-name">MongoDB</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">85%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="78">
+              <span class="sb-name">MySQL</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">78%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="82">
+              <span class="sb-name">MongoDB Atlas</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">82%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DevOps -->
+        <div class="skill-module reveal">
+          <div class="skill-module-header">
+            <span class="skm-icon">🔧</span>
+            <span class="skm-title">Auth &amp; DevOps</span>
+            <span class="skm-tag">ops</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item" data-pct="87">
+              <span class="sb-name">JWT Auth</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">87%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="85">
+              <span class="sb-name">Git / GitHub</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">85%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="80">
+              <span class="sb-name">Vercel / Render</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">80%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="65">
+              <span class="sb-name">Docker / CI/CD</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">65%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI/ML -->
+        <div class="skill-module reveal">
+          <div class="skill-module-header">
+            <span class="skm-icon">🤖</span>
+            <span class="skm-title">AI / ML &amp; NLP</span>
+            <span class="skm-tag">intelligence</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item" data-pct="85">
+              <span class="sb-name">Gemini API / LLMs</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">85%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="78">
+              <span class="sb-name">RAG Pipelines</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">78%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="75">
+              <span class="sb-name">FAISS / Embeddings</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">75%</span>
+            </div>
+            <div class="skill-bar-item" data-pct="72">
+              <span class="sb-name">VGG16 / DeBERTa NLI</span>
+              <div class="sb-track"><div class="sb-fill"></div></div>
+              <span class="sb-pct">72%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Badge cloud -->
+      <div class="badge-cloud reveal">
+        <span class="badge">DSA</span><span class="badge">Operating Systems</span>
+        <span class="badge">Computer Networks</span><span class="badge">Multithreading</span>
+        <span class="badge">spaCy</span><span class="badge">Sentence-Transformers</span>
+        <span class="badge">Postman</span><span class="badge">Android · Java</span>
+        <span class="badge">TensorFlow / Keras</span><span class="badge">OpenCV</span>
+        <span class="badge">Recharts</span><span class="badge">Streamlit</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section class="section projects-section" id="projects">
+    <div class="container">
+      <div class="section-label">&gt; ls ./projects --all</div>
+      <h2 class="section-title reveal">Projects</h2>
+      <div class="projects-grid">
+
+        <!-- Project 1: PrepWise -->
+        <div class="project-card reveal">
+          <div class="project-card-top">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            </div>
+            <span class="year-badge">2026</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-cat">AI · Full-Stack</div>
+            <h3 class="project-title">PrepWise</h3>
+            <p class="project-subtitle">AI-Powered Interview &amp; Placement Prep Platform</p>
+            <div class="tech-stack">
+              <span>React</span><span>Vite</span><span>Tailwind</span><span>Node.js</span>
+              <span>Express</span><span>MongoDB Atlas</span><span>JWT</span><span>Gemini API</span><span>Recharts</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built a full-stack placement prep platform with React (Vite) frontend and RESTful Node.js/Express backend, with JWT auth and MongoDB Atlas.</li>
+              <li>Integrated Google Gemini API for AI mock interviews across DSA, DBMS, OS, CN, Web Dev, and HR domains with automated feedback and personalized roadmaps.</li>
+              <li>Developed an ATS resume analyzer with PDF upload, keyword/skill gap analysis, and job-description matching with history tracking.</li>
+              <li>Implemented analytics dashboard with placement readiness metrics, weak-topic detection, streak tracking, and Recharts visualizations.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/shubhamag7789/PrepWise" class="btn btn-sm" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              <a href="https://prep-wise-chi-five.vercel.app" class="btn btn-sm btn-accent" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: DPI Engine -->
+        <div class="project-card reveal">
+          <div class="project-card-top">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            </div>
+            <span class="year-badge">2026</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-cat">Systems · Networking</div>
+            <h3 class="project-title">Deep Packet Inspection Engine</h3>
+            <p class="project-subtitle">High-Performance Real-Time Network Traffic Analyzer</p>
+            <div class="tech-stack">
+              <span>C++</span><span>Multithreading</span><span>PCAP</span><span>Computer Networks</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built a high-performance, scalable DPI engine for real-time network traffic analysis using PCAP data.</li>
+              <li>Implemented packet parsing across Ethernet, IP, TCP/UDP layers; extracted application-level metadata including SNI from TLS handshakes.</li>
+              <li>Designed a multi-threaded architecture with load balancing for parallel packet processing, significantly improving throughput.</li>
+              <li>Developed flow-based traffic classification and rule-based blocking for applications like YouTube and Facebook.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/shubhamag7789/deep-packet-inspection-.git" class="btn btn-sm" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: FactLens -->
+        <div class="project-card reveal">
+          <div class="project-card-top">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            </div>
+            <span class="year-badge">Feb–May 2026</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-cat">NLP · AI Research</div>
+            <h3 class="project-title">FactLens</h3>
+            <p class="project-subtitle">NLP Explanation Verifier — Citation-Backed Fact Scoring</p>
+            <div class="tech-stack">
+              <span>Python</span><span>spaCy</span><span>FAISS</span><span>Sentence-Transformers</span><span>DeBERTa NLI</span><span>Streamlit</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built a 3-stage pipeline scoring NLP explanations against open-access papers with citation-backed entailment/contradiction verdicts.</li>
+              <li>Implemented claim extraction (spaCy), dense retrieval (FAISS + SQLite), and cross-encoder NLI with weighted accuracy and logic scoring.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/shubhamag7789/factlens" class="btn btn-sm" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              <a href="https://factlens-zjdadu4tdnkrnzaynfph8u.streamlit.app/" class="btn btn-sm btn-accent" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: FitLog -->
+        <div class="project-card reveal">
+          <div class="project-card-top">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            </div>
+            <span class="year-badge">2025</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-cat">Full-Stack · Capstone</div>
+            <h3 class="project-title">FitLog</h3>
+            <p class="project-subtitle">Full-Stack Fitness Tracking &amp; Goal Management App</p>
+            <div class="tech-stack">
+              <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>JWT</span><span>REST APIs</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built as capstone project during internship at Coding Blocks — a full-stack fitness tracking application with user authentication.</li>
+              <li>Implemented JWT-based authentication with secure session management and protected API routes.</li>
+              <li>Designed RESTful APIs for workout logging, goal tracking, and progress history with MongoDB Atlas persistence.</li>
+              <li>Built responsive React frontend with real-time data sync, form validation, and an intuitive fitness dashboard UI.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/shubhamag7789/FitLog" class="btn btn-sm" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5: Brain Tumor Detection -->
+        <div class="project-card reveal">
+          <div class="project-card-top">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            </div>
+            <span class="year-badge">2025</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-cat">Deep Learning · Medical AI</div>
+            <h3 class="project-title">Brain Tumor Detection</h3>
+            <p class="project-subtitle">MRI-Based Tumor Classifier via Transfer Learning (VGG16)</p>
+            <div class="tech-stack">
+              <span>Python</span><span>TensorFlow</span><span>Keras</span><span>VGG16</span><span>OpenCV</span><span>Jupyter Notebook</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built a deep learning model classifying brain tumor types (glioma, meningioma, pituitary, no-tumor) from MRI scans using VGG16 transfer learning.</li>
+              <li>Applied image preprocessing, augmentation, and fine-tuning to maximize accuracy on limited medical imaging data.</li>
+              <li>Achieved strong classification performance, with the model designed for real-world medical diagnostic assistance.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/shubhamag7789/Brain-tumor-detection" class="btn btn-sm" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6: Trade Smart Assistant -->
+        <div class="project-card reveal">
+          <div class="project-card-top">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            </div>
+            <span class="year-badge">2025</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-cat">Android · AI · FinTech</div>
+            <h3 class="project-title">Trade Smart Assistant</h3>
+            <p class="project-subtitle">AI-Driven Mobile Trading App with ML Price Predictions</p>
+            <div class="tech-stack">
+              <span>Java</span><span>Android</span><span>Machine Learning</span><span>Technical Analysis</span><span>REST APIs</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built an AI-driven Android mobile trading assistant providing real-time stock insights and smart trading tips.</li>
+              <li>Integrated ML-based price prediction models with technical analysis tools for data-driven trading decisions.</li>
+              <li>Implemented real-time stock data fetching with interactive charts and a signal-based recommendation engine.</li>
+              <li>Designed an intuitive Android UI (Java) with live market data visualization and portfolio tracking features.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/shubhamag7789/Trade-Smart-Assistant" class="btn btn-sm" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== EXPERIENCE SECTION ===== -->
+  <section class="section experience-section" id="experience">
+    <div class="container">
+      <div class="section-label">&gt; cat experience.log</div>
+      <h2 class="section-title reveal">Experience</h2>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Web Development Intern</h3>
+                <div class="timeline-company">Coding Blocks</div>
+              </div>
+              <span class="timeline-period">2025</span>
+            </div>
+            <p class="timeline-detail">
+              Completed full-stack training on React.js, Node.js, Express.js, and MongoDB; built and deployed
+              FitLog, a fitness tracking app with JWT auth, goal tracking, and optimized REST APIs as the capstone project.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Developer — Academic Projects &amp; Team Collaboration</h3>
+                <div class="timeline-company">Self-Directed / BML Munjal University</div>
+              </div>
+              <span class="timeline-period">2024 – 2025</span>
+            </div>
+            <p class="timeline-detail">
+              Led full-stack and AI-based projects in team settings; managed Git workflows, system design
+              decisions, and end-to-end delivery across multiple domains including networking, NLP, and medical AI.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== ACHIEVEMENTS SECTION ===== -->
+  <section class="section achievements-section" id="achievements">
+    <div class="container">
+      <div class="section-label">&gt; achievements.txt</div>
+      <h2 class="section-title reveal">Achievements</h2>
+      <div class="achievements-grid">
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">✅</div>
+          <p>Completed Coursera certifications in Web Development, React, and Machine Learning.</p>
+        </div>
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">✅</div>
+          <p>Self-driven learner in AI/ML — independently built RAG pipelines, LLM integrations, and AI-powered platforms.</p>
+        </div>
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">✅</div>
+          <p>Led team-based projects, managing task delegation, code reviews, and delivery timelines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-label">&gt; ping shubham</div>
+      <h2 class="section-title reveal">Let's Build Something.</h2>
+      <p class="contact-subtext reveal">Open to internships, collaborations, and full-time opportunities.</p>
+
+      <div class="contact-cards reveal">
+        <a href="mailto:shubhamagarwal47910@gmail.com" class="contact-card" target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-icon">📧</span>
+          <span class="contact-card-label">Email</span>
+          <span class="contact-card-value">shubhamagarwal47910@gmail.com</span>
+        </a>
+        <a href="tel:+919602365852" class="contact-card" target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-icon">📞</span>
+          <span class="contact-card-label">Phone</span>
+          <span class="contact-card-value">+91 9602365852</span>
+        </a>
+        <a href="https://www.linkedin.com/in/shubham-agarwal-128991320" class="contact-card" target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-icon">💼</span>
+          <span class="contact-card-label">LinkedIn</span>
+          <span class="contact-card-value">shubham-agarwal-128991320</span>
+        </a>
+        <a href="https://github.com/shubhamag7789" class="contact-card" target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-icon">💻</span>
+          <span class="contact-card-label">GitHub</span>
+          <span class="contact-card-value">shubhamag7789</span>
+        </a>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm"
+        action="mailto:shubhamagarwal47910@gmail.com" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project..." rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-text">&lt; Built by Shubham Agarwal — 2026 /&gt;</div>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/shubham-agarwal-128991320" class="social-link" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/shubhamag7789" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="mailto:shubhamagarwal47910@gmail.com" class="social-link" title="Email" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
